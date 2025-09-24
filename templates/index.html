@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <h2>Sentiment Analysis</h2>
+        <form method="POST">
+            <textarea name="text" rows="5" placeholder="Enter text here"></textarea><br>
+            <button type="submit">Predict Sentiment</button>
+        </form>
+
+        {% if result %}
+            {% set color = 'gray' %}
+            {% if 'positive' in result.lower() %}
+                {% set color = 'green' %}
+            {% elif 'negative' in result.lower() %}
+                {% set color = 'red' %}
+            {% endif %}
+
+            <div class="result" style="color: '{{ color | default('black') }}';">
+                Prediction: {{ result }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
